@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Trust Trio Core Brand Palette */
+  --color-charcoal: #20242C;
+  --color-charcoal-deep: #16191E;
+  --color-charcoal-subtle: #2C323D;
+  --color-royal-blue: #2147FF;
+  --color-royal-blue-hover: #1738D4;
+  --color-royal-blue-subtle: #EEF2FF;
+  --color-warm-gold: #C9A45C;
+  --color-warm-gold-hover: #B5914A;
+  --color-warm-gold-subtle: #FBF7EE;
+  --color-ivory: #F8F7F3;
+  --color-white: #FFFFFF;
+  --color-slate-grey: #697386;
+  --color-slate-light: #E3E8EE;
+
+  /* Surfaces & Borders */
+  --background: #F8F7F3;
+  --foreground: #20242C;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F2EFE9;
+  --border-subtle: #E8E5DD;
+  --border-strong: #D6D2C4;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@theme {
+  --color-charcoal: var(--color-charcoal);
+  --color-charcoal-deep: var(--color-charcoal-deep);
+  --color-charcoal-subtle: var(--color-charcoal-subtle);
+  --color-royal-blue: var(--color-royal-blue);
+  --color-royal-blue-hover: var(--color-royal-blue-hover);
+  --color-royal-blue-subtle: var(--color-royal-blue-subtle);
+  --color-warm-gold: var(--color-warm-gold);
+  --color-warm-gold-hover: var(--color-warm-gold-hover);
+  --color-warm-gold-subtle: var(--color-warm-gold-subtle);
+  --color-ivory: var(--color-ivory);
+  --color-slate-grey: var(--color-slate-grey);
+  --color-slate-light: var(--color-slate-light);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular figures for monetary & financial precision */
+.font-mono,
+[data-tabular-nums="true"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Surface Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 229, 221, 0.9);
+}
+
+.glass-dark {
+  background: rgba(32, 36, 44, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Elevation Shadows */
+.shadow-executive {
+  box-shadow: 0 4px 20px -2px rgba(32, 36, 44, 0.06), 0 2px 6px -1px rgba(32, 36, 44, 0.03);
+}
+
+.shadow-gold-subtle {
+  box-shadow: 0 4px 16px -2px rgba(201, 164, 92, 0.18);
+}
+
+.shadow-blue-subtle {
+  box-shadow: 0 4px 16px -2px rgba(33, 71, 255, 0.22);
+}
+
+/* Accessible Keyboard Focus Rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #2147FF;
+}
+
+/* Sleek Minimalist Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D1C7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9A9589;
+}
+
+/* Smooth Interactive Micro-transitions */
+.btn-tactile {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+/* Shimmer Animation for Live Telemetry */
+@keyframes subtle-shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.animate-subtle-shimmer {
+  animation: subtle-shimmer 2.4s ease-in-out infinite;
+}
