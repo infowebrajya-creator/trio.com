@@ -44,7 +44,7 @@ export function PipelineBoard({
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 overflow-x-auto pb-4">
+    <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5 overflow-x-auto pb-4 snap-x snap-mandatory sm:snap-none">
       {STAGES.map((col, idx) => {
         const colLeads = leads.filter((l) => l.pipeline_stage === col.id);
         const { count, usdTotal, inrTotal } = getStageTotals(col.id);
@@ -52,7 +52,7 @@ export function PipelineBoard({
         return (
           <div
             key={col.id}
-            className="flex flex-col bg-[#F8F7F3] rounded-2xl border border-[#E8E5DD] min-w-[230px] lg:min-w-0 w-full overflow-hidden shadow-xs"
+            className="flex flex-col bg-[#F8F7F3] rounded-2xl border border-[#E8E5DD] min-w-[85vw] sm:min-w-0 w-full overflow-hidden shadow-xs shrink-0 sm:shrink snap-center sm:snap-align-none"
           >
             {/* Top Accent Strip */}
             <div className="h-1 w-full" style={{ backgroundColor: col.accent }} />

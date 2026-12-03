@@ -167,7 +167,7 @@ export default function AgingPage() {
           </div>
 
           {/* 5-Interval Grid */}
-          <div className="grid grid-cols-5 gap-2 text-center text-xs pt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-center text-xs pt-1">
             <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
               <span className="text-[9px] font-bold text-emerald-800 uppercase block">Current</span>
               <span className="font-mono font-bold text-emerald-700 text-xs">
@@ -192,7 +192,7 @@ export default function AgingPage() {
                 ${getBucketTotal("USD", "days_61_90").toLocaleString()}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300">
+            <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 col-span-2 sm:col-span-1">
               <span className="text-[9px] font-bold text-rose-900 uppercase block">90+ D</span>
               <span className="font-mono font-bold text-rose-800 text-xs">
                 ${getBucketTotal("USD", "days_90_plus").toLocaleString()}
@@ -245,7 +245,7 @@ export default function AgingPage() {
           </div>
 
           {/* 5-Interval Grid */}
-          <div className="grid grid-cols-5 gap-2 text-center text-xs pt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-center text-xs pt-1">
             <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
               <span className="text-[9px] font-bold text-emerald-800 uppercase block">Current</span>
               <span className="font-mono font-bold text-emerald-700 text-xs">
@@ -270,7 +270,7 @@ export default function AgingPage() {
                 ₹{getBucketTotal("INR", "days_61_90").toLocaleString()}
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300">
+            <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 col-span-2 sm:col-span-1">
               <span className="text-[9px] font-bold text-rose-900 uppercase block">90+ D</span>
               <span className="font-mono font-bold text-rose-800 text-xs">
                 ₹{getBucketTotal("INR", "days_90_plus").toLocaleString()}
@@ -302,7 +302,88 @@ export default function AgingPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile View: High-Density Interactive Cards */}
+        <div className="md:hidden divide-y divide-[#E8E5DD]">
+          {filteredInvoices.length === 0 ? (
+            <div className="p-8 text-center text-xs text-[#697386] italic">
+              All accounts are fully settled. No open receivables found matching filters.
+            </div>
+          ) : (
+            filteredInvoices.map((inv) => (
+              <div key={inv.id} className="p-4 space-y-3 bg-white">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-xs text-[#20242C]">
+                      {inv.invoice_number}
+                    </span>
+                    <span
+                      className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                        inv.currency === "USD"
+                          ? "bg-[#EEF2FF] text-[#2147FF] border border-[#2147FF]/20"
+                          : "bg-[#FBF7EE] text-[#C9A45C] border border-[#C9A45C]/30"
+                      }`}
+                    >
+                      {inv.currency}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                      inv.bucket === "current"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : inv.bucket === "days_1_30"
+                        ? "bg-amber-50 text-amber-700 border border-amber-200"
+                        : inv.bucket === "days_31_60"
+                        ? "bg-amber-100 text-amber-800 border border-amber-300"
+                        : "bg-rose-50 text-rose-700 border border-rose-200"
+                    }`}
+                  >
+                    {inv.bucket === "current"
+                      ? "Within Terms"
+                      : inv.bucket.replace("days_", "").replace("_", "–") + " D"}
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold text-[#20242C]">{inv.billing_name}</h4>
+                  <div className="flex items-center gap-2 text-[10px] text-[#697386] font-mono mt-0.5">
+                    <span>Due: {inv.due_date}</span>
+                    <span>•</span>
+                    {inv.daysOverdue > 0 ? (
+                      <span className="text-rose-600 font-bold">{inv.daysOverdue} days past due</span>
+                    ) : (
+                      <span className="text-emerald-600 font-medium">Within terms</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE9] text-xs">
+                  <div>
+                    <span className="text-[10px] text-[#697386] uppercase block font-semibold">Balance Outstanding</span>
+                    <span className="font-mono font-bold text-rose-600">
+                      {inv.currency === "USD" ? "$" : "₹"}
+                      {inv.balance_due.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    </span>
+                    <span className="text-[10px] text-[#8C9BAE] font-mono ml-1.5">
+                      / {inv.currency === "USD" ? "$" : "₹"}{inv.grand_total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    </span>
+                  </div>
+
+                  <Link
+                    href="/invoices"
+                    className="px-3 py-1.5 rounded-lg bg-[#20242C] text-white text-[11px] font-bold hover:bg-[#2C323D] inline-flex items-center gap-1"
+                  >
+                    <span>Inspect</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Data Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="bg-[#F8F7F3] border-b border-[#E8E5DD] text-[#697386] font-bold uppercase tracking-wider text-[10px]">
               <tr>

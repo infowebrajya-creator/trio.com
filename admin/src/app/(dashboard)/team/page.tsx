@@ -475,9 +475,58 @@ export default function TeamPage() {
             </div>
           </div>
 
-          {/* Audit Logs Table */}
+          {/* Audit Logs Table & Mobile Card View */}
           <div className="bg-white rounded-xl border border-[#E8E5DD] shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Mobile View: High-Density Interactive Cards */}
+            <div className="md:hidden divide-y divide-[#E8E5DD]">
+              {filteredAuditLogs.length === 0 ? (
+                <div className="p-8 text-center text-xs text-[#697386] italic">
+                  No matching forensic logs found.
+                </div>
+              ) : (
+                filteredAuditLogs.map((log) => (
+                  <div key={log.id} className="p-4 space-y-2.5 bg-white">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#20242C] text-[#C9A45C]">
+                        {log.action}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#697386] flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        <span>{new Date(log.created_at).toLocaleDateString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+                      </span>
+                    </div>
+
+                    <div>
+                      <div className="text-[10px] font-mono text-[#2147FF] font-semibold">
+                        {log.resource_type.toUpperCase()} • {log.resource_id}
+                      </div>
+                      <p className="text-xs text-[#20242C] font-medium mt-1 leading-relaxed">
+                        {log.summary}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE9] text-xs">
+                      <div>
+                        <span className="text-[10px] text-[#697386] block">Actor</span>
+                        <span className="font-bold text-[#20242C]">{log.actor_name}</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedAuditLog(log)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E8E5DD] hover:bg-[#F8F7F3] text-xs font-semibold text-[#20242C] transition-colors"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-[#2147FF]" />
+                        <span>Inspect</span>
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#F8F7F3] border-b border-[#E8E5DD] text-[10px] font-bold text-[#697386] uppercase tracking-wider">

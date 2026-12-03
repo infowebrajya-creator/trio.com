@@ -334,30 +334,75 @@ export function TopNav() {
 
       {/* Mobile Navigation Dropdown Sheet */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#181B20] border-b border-[#2B313C] px-4 py-3 space-y-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+        <div className="lg:hidden bg-[#181B20] border-b border-[#2B313C] px-4 py-3 space-y-3 animate-in slide-in-from-top-2 duration-150">
+          {/* Mobile User Profile Summary */}
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#222731] border border-[#2F3643]">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-[#2C323D] text-[#C9A45C] flex items-center justify-center font-bold text-xs border border-[#C9A45C]/40">
+                RM
+              </div>
+              <div>
+                <p className="text-xs font-bold text-white">Rajiv Malhotra</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="text-[10px] text-[#2147FF] font-bold bg-[#2147FF]/15 px-1.5 py-0.2 rounded border border-[#2147FF]/30">
+                    Super Admin
+                  </span>
+                  <span className="text-[10px] text-[#8C9BAE] font-mono">
+                    AMFI ARN-278052
+                  </span>
+                </div>
+              </div>
+            </div>
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                  isActive
-                    ? "bg-[#2147FF] text-white font-semibold"
-                    : "text-[#D5D1C7] hover:bg-white/[0.05] hover:text-white"
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.name}</span>
-              </Link>
-            );
-          })}
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-[#1A1D23] border border-[#2F3643] text-[10px] font-mono">
+              <span className="font-bold text-[#6D8BFF]">$ USD</span>
+              <span className="text-[#4B5565]">·</span>
+              <span className="font-bold text-[#E0C07E]">₹ INR</span>
+            </div>
+          </div>
+
+          {/* Navigation Links Grid */}
+          <div className="grid grid-cols-2 gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                    isActive
+                      ? "bg-[#2147FF] text-white font-semibold shadow-xs"
+                      : "text-[#D5D1C7] hover:bg-white/[0.05] hover:text-white"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{item.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Mobile Footer with Sign Out */}
+          <div className="pt-2 border-t border-[#2B313C] flex items-center justify-between">
+            <span className="text-[10px] text-[#697386] font-mono">
+              Trust Trio & Associates LLP
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>{isLoggingOut ? "Signing out..." : "Sign Out"}</span>
+            </button>
+          </div>
         </div>
       )}
     </header>

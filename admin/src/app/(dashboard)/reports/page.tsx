@@ -152,52 +152,52 @@ export default function ReportsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
           {/* CSV Export Dropdown Buttons */}
           <button
             type="button"
             onClick={handleExportInvoices}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-[#2147FF]" />
-            <span>Export Invoices (CSV)</span>
+            <span className="truncate">Invoices (CSV)</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportPayments}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-[#C9A45C]" />
-            <span>Export Payments (CSV)</span>
+            <span className="truncate">Payments (CSV)</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportClients}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5D1C7] bg-white text-[#20242C] text-xs font-semibold hover:bg-[#F8F7F3] transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-[#697386]" />
-            <span>Export Clients (CSV)</span>
+            <span className="truncate">Clients (CSV)</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsReportModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-semibold shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-semibold shadow-xs transition-colors"
           >
             <Printer className="w-3.5 h-3.5 text-[#C9A45C]" />
-            <span>Executive Brief (PDF)</span>
+            <span className="truncate">Brief (PDF)</span>
           </button>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E8E5DD] shadow-xs max-w-fit">
+      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E8E5DD] shadow-xs w-full overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab("efficiency")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === "efficiency"
               ? "bg-[#20242C] text-white shadow-xs"
               : "text-[#697386] hover:text-[#20242C]"
@@ -209,7 +209,7 @@ export default function ReportsPage() {
         <button
           type="button"
           onClick={() => setActiveTab("practice")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === "practice"
               ? "bg-[#20242C] text-white shadow-xs"
               : "text-[#697386] hover:text-[#20242C]"
@@ -221,7 +221,7 @@ export default function ReportsPage() {
         <button
           type="button"
           onClick={() => setActiveTab("clients")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === "clients"
               ? "bg-[#20242C] text-white shadow-xs"
               : "text-[#697386] hover:text-[#20242C]"
@@ -233,7 +233,7 @@ export default function ReportsPage() {
         <button
           type="button"
           onClick={() => setActiveTab("funnel")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
             activeTab === "funnel"
               ? "bg-[#20242C] text-white shadow-xs"
               : "text-[#697386] hover:text-[#20242C]"

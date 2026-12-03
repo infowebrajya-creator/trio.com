@@ -184,6 +184,10 @@ export function Header() {
   );
 }
 
+const ADMIN_LOGIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL
+  ? `${process.env.NEXT_PUBLIC_ADMIN_URL.replace(/\/$/, "")}/login`
+  : "http://localhost:3001/login";
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -271,9 +275,21 @@ export function Footer() {
             <span className="footer-sep">·</span>
             <span>trusttrio.com</span>
           </div>
-          <div className="footer-badge">
-            <span className="footer-dot" aria-hidden="true" />
-            <span>BESPOKE FINANCIAL ARCHITECTURE</span>
+          <div className="footer-bottom-right">
+            <div className="footer-badge">
+              <span className="footer-dot" aria-hidden="true" />
+              <span>BESPOKE FINANCIAL ARCHITECTURE</span>
+            </div>
+            <motion.a
+              href={ADMIN_LOGIN_URL}
+              className="footer-login-btn"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={motionSprings.snappy}
+            >
+              <span>Partner Login</span>
+              <Arrow />
+            </motion.a>
           </div>
         </div>
       </div>

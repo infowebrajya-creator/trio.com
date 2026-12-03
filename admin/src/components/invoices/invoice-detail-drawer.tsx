@@ -51,8 +51,8 @@ export function InvoiceDetailDrawer({
         onClick={onClose}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-xl bg-white shadow-2xl border-l border-[#E8E5DD] flex flex-col">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-full sm:w-screen max-w-full sm:max-w-xl bg-white shadow-2xl border-l border-[#E8E5DD] flex flex-col">
           {/* Header */}
           <div className="p-6 bg-[#20242C] text-white border-b border-[#2C323D] flex items-start justify-between">
             <div className="space-y-1 min-w-0 pr-4">

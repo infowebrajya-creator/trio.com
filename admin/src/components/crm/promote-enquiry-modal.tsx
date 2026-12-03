@@ -63,12 +63,12 @@ export function PromoteEnquiryModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E8E5DD] overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#E8E5DD] overflow-hidden z-10 max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-5 bg-[#20242C] text-white border-b border-[#2C323D] flex items-center justify-between">
+        <div className="p-5 bg-[#20242C] text-white border-b border-[#2C323D] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-[#2147FF]/20 border border-[#2147FF]/40 flex items-center justify-center text-[#2147FF]">
               <Sparkles className="w-4 h-4 text-[#C9A45C]" />
@@ -90,7 +90,7 @@ export function PromoteEnquiryModal({
         </div>
 
         {/* Source Enquiry Summary */}
-        <div className="p-4 bg-[#F8F7F3] border-b border-[#E8E5DD] text-xs space-y-1.5">
+        <div className="p-4 bg-[#F8F7F3] border-b border-[#E8E5DD] text-xs space-y-1.5 shrink-0">
           <div className="flex items-center justify-between">
             <span className="font-bold text-[#20242C]">{enquiry.full_name}</span>
             <span className="font-mono text-[10px] text-[#697386]">#{enquiry.id.slice(-6)}</span>
@@ -114,7 +114,7 @@ export function PromoteEnquiryModal({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1">
           {/* Currency Toggle */}
           <div>
             <label className="block text-xs font-bold text-[#20242C] mb-1.5">

@@ -15,6 +15,7 @@ import {
   Ban,
   ArrowUpRight,
   Download,
+  ChevronRight,
 } from "lucide-react";
 import { Invoice, InvoiceStatus } from "@/lib/types/invoice";
 import { CreateInvoiceModal } from "@/components/invoices/create-invoice-modal";
@@ -201,7 +202,7 @@ export default function InvoicesPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* Currency Filter Tabs */}
           <div className="flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E8E5DD] text-xs shadow-xs">
             {(["ALL", "USD", "INR"] as const).map((curr) => (
@@ -225,36 +226,38 @@ export default function InvoicesPage() {
           </div>
 
           {/* Search Box */}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial min-w-[140px]">
             <Search className="w-3.5 h-3.5 text-[#697386] absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search invoice #, recipient, tax ID..."
-              className="pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E8E5DD] bg-white focus:border-[#2147FF] focus:outline-hidden w-48 sm:w-60 shadow-xs"
+              placeholder="Search invoice #, recipient..."
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E8E5DD] bg-white focus:border-[#2147FF] focus:outline-hidden sm:w-56 shadow-xs"
             />
           </div>
 
-          {/* Export CSV */}
-          <button
-            type="button"
-            onClick={() => exportInvoicesCSV(filteredInvoices)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E8E5DD] bg-white hover:bg-[#F8F7F3] text-xs font-semibold text-[#20242C] shadow-xs btn-tactile transition-colors"
-          >
-            <Download className="w-3.5 h-3.5 text-[#697386]" />
-            <span>Export CSV</span>
-          </button>
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            {/* Export CSV */}
+            <button
+              type="button"
+              onClick={() => exportInvoicesCSV(filteredInvoices)}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E8E5DD] bg-white hover:bg-[#F8F7F3] text-xs font-semibold text-[#20242C] shadow-xs btn-tactile transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-[#697386]" />
+              <span>Export CSV</span>
+            </button>
 
-          {/* Create Invoice Button */}
-          <button
-            type="button"
-            onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2147FF] hover:bg-[#1835CC] text-white text-xs font-bold shadow-blue-subtle btn-tactile transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Create Invoice</span>
-          </button>
+            {/* Create Invoice Button */}
+            <button
+              type="button"
+              onClick={() => setIsCreateModalOpen(true)}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2147FF] hover:bg-[#1835CC] text-white text-xs font-bold shadow-blue-subtle btn-tactile transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Create Invoice</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -291,9 +294,106 @@ export default function InvoicesPage() {
         ))}
       </div>
 
-      {/* Invoices Table Registry */}
+      {/* Invoices Table Registry & Mobile Card View */}
       <div className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile View: High-Density Interactive Cards */}
+        <div className="md:hidden divide-y divide-[#E8E5DD]">
+          {filteredInvoices.length === 0 ? (
+            <div className="p-8 text-center text-xs text-[#697386] italic">
+              No matching invoices found.
+            </div>
+          ) : (
+            filteredInvoices.map((inv) => (
+              <div
+                key={inv.id}
+                onClick={() => handleSelectInvoice(inv)}
+                className="p-4 space-y-3 bg-white hover:bg-[#F8F7F3] active:bg-[#F2EFE9] transition-colors cursor-pointer"
+              >
+                {/* Header: Invoice # + Status + Currency */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-xs text-[#20242C]">
+                      {inv.invoice_number}
+                    </span>
+                    <span
+                      className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                        inv.currency === "USD"
+                          ? "bg-[#EEF2FF] text-[#2147FF] border border-[#2147FF]/20"
+                          : "bg-[#FBF7EE] text-[#C9A45C] border border-[#C9A45C]/30"
+                      }`}
+                    >
+                      {inv.currency}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase inline-flex items-center gap-1 ${
+                      inv.status === "paid"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : inv.status === "issued"
+                        ? "bg-[#EEF2FF] text-[#2147FF] border border-[#2147FF]/20"
+                        : inv.status === "partially_paid"
+                        ? "bg-amber-50 text-amber-700 border border-amber-200"
+                        : inv.status === "voided"
+                        ? "bg-rose-50 text-rose-700 border border-rose-200 line-through"
+                        : "bg-[#F8F7F3] text-[#697386] border border-[#E8E5DD]"
+                    }`}
+                  >
+                    {inv.status === "paid" && <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" />}
+                    {inv.status === "voided" && <Ban className="w-2.5 h-2.5 text-rose-500" />}
+                    <span>{inv.status.replace("_", " ")}</span>
+                  </span>
+                </div>
+
+                {/* Entity & Tax ID */}
+                <div>
+                  <h4 className="text-xs font-bold text-[#20242C]">{inv.billing_name}</h4>
+                  <div className="flex items-center gap-2 text-[10px] text-[#697386] font-mono mt-0.5">
+                    <span>Due: {inv.due_date}</span>
+                    <span>•</span>
+                    <span>{inv.payment_terms}</span>
+                  </div>
+                </div>
+
+                {/* Financial Summary & Actions */}
+                <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE9] text-xs">
+                  <div>
+                    <span className="text-[10px] text-[#697386] uppercase block font-semibold">Balance Due</span>
+                    <span className={`font-mono font-bold ${inv.balance_due > 0 ? "text-rose-600" : "text-emerald-600"}`}>
+                      {inv.currency === "USD" ? "$" : "₹"}
+                      {inv.balance_due.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    </span>
+                    <span className="text-[10px] text-[#8C9BAE] font-mono ml-1.5">
+                      / {inv.currency === "USD" ? "$" : "₹"}{inv.grand_total.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenPrint(inv)}
+                      className="px-2.5 py-1 rounded-lg border border-[#E8E5DD] bg-white text-[#20242C] text-[11px] font-semibold hover:bg-[#F8F7F3] inline-flex items-center gap-1"
+                    >
+                      <Printer className="w-3 h-3 text-[#C9A45C]" />
+                      <span>Print</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectInvoice(inv)}
+                      className="px-2.5 py-1 rounded-lg bg-[#20242C] text-white text-[11px] font-bold hover:bg-[#2C323D] inline-flex items-center gap-1"
+                    >
+                      <span>Details</span>
+                      <ChevronRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Data Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead className="bg-[#F8F7F3] border-b border-[#E8E5DD] text-[#697386] font-bold uppercase tracking-wider text-[10px]">
               <tr>
@@ -409,13 +509,10 @@ export default function InvoicesPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectInvoice(inv);
-                          }}
-                          className="px-2.5 py-1 rounded-lg text-xs font-bold text-[#2147FF] hover:bg-[#EEF2FF] transition-colors"
+                          className="p-1.5 rounded-lg text-[#697386] hover:text-[#20242C] hover:bg-[#F8F7F3] transition-colors"
+                          title="View Invoice Detail"
                         >
-                          Review
+                          <ChevronRight className="w-4 h-4 text-[#697386] group-hover:text-[#2147FF] transition-colors" />
                         </button>
                       </div>
                     </td>

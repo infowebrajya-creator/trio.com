@@ -72,7 +72,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Executive Welcome Hero Banner */}
-      <div className="bg-[#20242C] text-white rounded-2xl p-6 sm:p-8 border border-[#2C323D] relative overflow-hidden shadow-executive">
+      <div className="bg-[#20242C] text-white rounded-2xl p-4 sm:p-8 border border-[#2C323D] relative overflow-hidden shadow-executive">
         {/* Ambient Gradient Mesh */}
         <div className="absolute top-0 right-0 w-[32rem] h-[32rem] bg-gradient-to-bl from-[#2147FF]/25 via-[#C9A45C]/15 to-transparent rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-[#2147FF]/10 rounded-full blur-2xl pointer-events-none" />

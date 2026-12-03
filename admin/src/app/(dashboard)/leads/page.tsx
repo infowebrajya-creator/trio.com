@@ -283,21 +283,21 @@ export default function LeadsPage() {
         </div>
 
         {/* Right: Currency Filter, Search & Quick Lead Button */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* Currency Toggle */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E8E5DD] text-xs">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E8E5DD] text-xs shadow-xs">
             {(["ALL", "USD", "INR"] as const).map((curr) => (
               <button
                 key={curr}
                 type="button"
                 onClick={() => setCurrencyFilter(curr)}
-                className={`px-2.5 py-1 rounded font-bold text-[11px] transition-all ${
+                className={`px-3 py-1 rounded-lg font-bold text-xs transition-all ${
                   currencyFilter === curr
                     ? curr === "USD"
-                      ? "bg-[#2147FF] text-white"
+                      ? "bg-[#2147FF] text-white shadow-xs"
                       : curr === "INR"
-                      ? "bg-[#C9A45C] text-white"
-                      : "bg-[#20242C] text-white"
+                      ? "bg-[#C9A45C] text-white shadow-xs"
+                      : "bg-[#20242C] text-white shadow-xs"
                     : "text-[#697386] hover:text-[#20242C]"
                 }`}
               >
@@ -307,14 +307,14 @@ export default function LeadsPage() {
           </div>
 
           {/* Search */}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial min-w-[140px]">
             <Search className="w-3.5 h-3.5 text-[#697386] absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search leads..."
-              className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#D5D1C7] bg-white focus:border-[#2147FF] outline-none w-44 sm:w-56"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E8E5DD] bg-white focus:border-[#2147FF] outline-none sm:w-56 shadow-xs"
             />
           </div>
 
@@ -322,7 +322,7 @@ export default function LeadsPage() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-semibold shadow-xs transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-bold shadow-xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Lead</span>
@@ -348,8 +348,77 @@ export default function LeadsPage() {
       )}
 
       {activeTab === "table" && (
-        <div className="bg-white rounded-xl border border-[#E8E5DD] shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
+        <div className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs overflow-hidden">
+          {/* Mobile View: High-Density Interactive Cards */}
+          <div className="md:hidden divide-y divide-[#E8E5DD]">
+            {filteredLeads.length === 0 ? (
+              <div className="p-8 text-center text-xs text-[#697386] italic">
+                No matching leads found.
+              </div>
+            ) : (
+              filteredLeads.map((lead) => (
+                <div
+                  key={lead.id}
+                  onClick={() => handleSelectLead(lead)}
+                  className="p-4 space-y-3 bg-white hover:bg-[#F8F7F3] active:bg-[#F2EFE9] transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
+                        lead.pipeline_stage === "qualified"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-[#F8F7F3] border border-[#E8E5DD] text-[#20242C]"
+                      }`}
+                    >
+                      {lead.pipeline_stage.replace("_", " ")}
+                    </span>
+
+                    <span
+                      className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                        lead.priority === "urgent"
+                          ? "bg-rose-50 text-rose-700 border border-rose-200"
+                          : lead.priority === "high"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          : "bg-[#F8F7F3] text-[#697386]"
+                      }`}
+                    >
+                      {lead.priority}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold text-[#20242C]">{lead.full_name}</h4>
+                    <p className="text-[11px] text-[#697386]">{lead.email}</p>
+                    {lead.company_name && (
+                      <p className="text-[11px] text-[#20242C] font-medium mt-0.5">{lead.company_name}</p>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE9] text-xs">
+                    <div>
+                      <span className="text-[10px] text-[#697386] block font-semibold">Value</span>
+                      <span
+                        className={`font-mono font-bold ${
+                          lead.currency === "USD" ? "text-[#2147FF]" : "text-[#C9A45C]"
+                        }`}
+                      >
+                        {lead.currency === "USD" ? "$" : "₹"}
+                        {lead.estimated_value.toLocaleString()}
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <span className="text-[10px] text-[#697386] block font-semibold">Partner</span>
+                      <span className="text-[11px] font-medium text-[#20242C]">{lead.assigned_to}</span>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Data Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-[#F8F7F3] border-b border-[#E8E5DD] text-[#697386] font-bold uppercase tracking-wider text-[10px]">
                 <tr>

@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Sparkles,
   Users,
+  ChevronRight,
 } from "lucide-react";
 import { Client, ClientType, ClientContact } from "@/lib/types/client";
 import { CreateClientModal } from "@/components/clients/create-client-modal";
@@ -164,21 +165,21 @@ export default function ClientsPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* Currency Filter */}
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E8E5DD] text-xs">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E8E5DD] text-xs shadow-xs">
             {(["ALL", "USD", "INR"] as const).map((curr) => (
               <button
                 key={curr}
                 type="button"
                 onClick={() => setCurrencyFilter(curr)}
-                className={`px-2.5 py-1 rounded font-bold text-[11px] transition-all ${
+                className={`px-3 py-1 rounded-lg font-bold text-xs transition-all ${
                   currencyFilter === curr
                     ? curr === "USD"
-                      ? "bg-[#2147FF] text-white"
+                      ? "bg-[#2147FF] text-white shadow-xs"
                       : curr === "INR"
-                      ? "bg-[#C9A45C] text-white"
-                      : "bg-[#20242C] text-white"
+                      ? "bg-[#C9A45C] text-white shadow-xs"
+                      : "bg-[#20242C] text-white shadow-xs"
                     : "text-[#697386] hover:text-[#20242C]"
                 }`}
               >
@@ -191,7 +192,7 @@ export default function ClientsPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as "ALL" | ClientType)}
-            className="px-2.5 py-1.5 text-xs rounded-lg border border-[#D5D1C7] bg-white outline-none text-[#20242C]"
+            className="px-3 py-1.5 text-xs rounded-xl border border-[#E8E5DD] bg-white outline-none text-[#20242C] shadow-xs"
           >
             <option value="ALL">All Account Types</option>
             <option value="corporate">Corporates</option>
@@ -201,14 +202,14 @@ export default function ClientsPage() {
           </select>
 
           {/* Search Box */}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial min-w-[140px]">
             <Search className="w-3.5 h-3.5 text-[#697386] absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search clients, codes, tax IDs..."
-              className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#D5D1C7] bg-white focus:border-[#2147FF] outline-none w-48 sm:w-60"
+              placeholder="Search clients, tax IDs..."
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[#E8E5DD] bg-white focus:border-[#2147FF] outline-none sm:w-56 shadow-xs"
             />
           </div>
 
@@ -216,7 +217,7 @@ export default function ClientsPage() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-semibold shadow-xs transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2147FF] hover:bg-[#1738D4] text-white text-xs font-bold shadow-xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Client</span>
@@ -224,9 +225,94 @@ export default function ClientsPage() {
         </div>
       </div>
 
-      {/* Clients Table Registry */}
-      <div className="bg-white rounded-xl border border-[#E8E5DD] shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+      {/* Clients Table Registry & Mobile Card View */}
+      <div className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs overflow-hidden">
+        {/* Mobile View: High-Density Interactive Cards */}
+        <div className="md:hidden divide-y divide-[#E8E5DD]">
+          {filteredClients.length === 0 ? (
+            <div className="p-8 text-center text-xs text-[#697386] italic">
+              No matching clients found.
+            </div>
+          ) : (
+            filteredClients.map((client) => (
+              <div
+                key={client.id}
+                onClick={() => handleSelectClient(client)}
+                className="p-4 space-y-3 bg-white hover:bg-[#F8F7F3] active:bg-[#F2EFE9] transition-colors cursor-pointer"
+              >
+                {/* Header: Code + Status + Currency */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#F8F7F3] border border-[#E8E5DD] text-[#20242C]">
+                      {client.client_code}
+                    </span>
+                    <span
+                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded ${
+                        client.billing_currency === "USD"
+                          ? "bg-[#EEF2FF] text-[#2147FF]"
+                          : "bg-[#FBF7EE] text-[#C9A45C] border border-[#C9A45C]/30"
+                      }`}
+                    >
+                      {client.billing_currency === "USD" ? "USD ($)" : "INR (₹)"}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                      client.status === "active"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-50 text-amber-700 border border-amber-200"
+                    }`}
+                  >
+                    {client.status}
+                  </span>
+                </div>
+
+                {/* Entity & Location */}
+                <div>
+                  <h4 className="text-xs font-bold text-[#20242C]">{client.legal_name}</h4>
+                  <div className="flex items-center gap-2 text-[10px] text-[#697386] capitalize mt-0.5">
+                    <span>{client.client_type.replace("_", " ")}</span>
+                    {client.billing_city && (
+                      <>
+                        <span>•</span>
+                        <span>{client.billing_city}, {client.billing_country}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* Contact & Partner */}
+                <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE9] text-xs">
+                  <div>
+                    <span className="text-[10px] text-[#697386] block font-semibold">Primary Contact</span>
+                    <span className="font-bold text-[#20242C]">{client.primary_contact_name}</span>
+                    <span className="text-[10px] text-[#697386] block">{client.email}</span>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-[10px] text-[#697386] block font-semibold">Partner</span>
+                    <span className="font-medium text-[#20242C] text-[11px]">{client.assigned_partner}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectClient(client);
+                      }}
+                      className="mt-1 px-2.5 py-1 rounded-lg bg-[#20242C] text-white text-[10px] font-bold inline-flex items-center gap-1"
+                    >
+                      <span>Profile</span>
+                      <ChevronRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Data Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#F8F7F3] border-b border-[#E8E5DD] text-[#697386] font-bold uppercase tracking-wider text-[10px]">
               <tr>

@@ -290,7 +290,8 @@ img, svg {
 .dossier-btn-primary:hover .arrow,
 .spotlight-btn:hover .arrow,
 .row-cta-btn:hover .arrow,
-.portal-link:hover .arrow {
+.portal-link:hover .arrow,
+.footer-login-btn:hover .arrow {
   transform: translate(3px, -3px);
 }
 
@@ -4077,6 +4078,36 @@ img, svg {
   background: rgba(246, 244, 237, 0.06);
   padding: 4px 14px;
   border-radius: var(--radius-full);
+}
+
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(204, 160, 106, 0.35);
+  background: rgba(204, 160, 106, 0.08);
+  color: var(--accent-light) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.footer-login-btn:hover {
+  background: rgba(204, 160, 106, 0.18);
+  border-color: var(--accent-light);
+  color: var(--paper) !important;
 }
 
 .footer-dot {
